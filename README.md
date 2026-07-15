@@ -14,3 +14,22 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the Oxlint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+
+
+# ServiApp 🔧
+
+Marketplace de servicios técnicos a domicilio (Bucaramanga).
+
+## Stack
+- Frontend: React (Vite) + Zustand
+- Backend: NestJS — repo: https://github.com/faga01/serviapp-api
+
+## Funcionalidades
+- Listado de técnicos desde API propia (fetch + useEffect)
+- Buscador en vivo por servicio (useState + filter)
+- Estado global con Zustand
+- Manejo de estados loading / data / error
+
+## Cómo correrlo
+npm install
+npm run dev
