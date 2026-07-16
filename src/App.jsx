@@ -21,7 +21,7 @@ function App() {
   //const [error, setError] = useState(null);
   const { tecnicos, cargando, error, setTecnicos, setCargando, setError } = useTecnicosStore();
 
-  useEffect(()=>{
+ // useEffect(()=>{
     async function cargarTecnicos() { 
       try{
         //const response = await fetch('https://jsonplaceholder.typicode.com/users');
@@ -34,8 +34,14 @@ function App() {
           setCargando(false);
       }    
     }
+   // cargarTecnicos();
+  //},[])
+
+  
+  useEffect(()=>{
     cargarTecnicos();
-  },[])
+  }, []);
+  
 
   const filtrados = tecnicos.filter(t=>t.nombre.toLowerCase().includes(busqueda.toLocaleLowerCase()))
 
@@ -51,6 +57,9 @@ function App() {
       <p>Técnicos a domicilio en Bucaramanga: {filtrados.length}</p>
 
       <input type="text" placeholder="Buscar servicio..." value={busqueda} onChange={e=> setBusqueda(e.target.value)} />
+
+      <button onClick={cargarTecnicos}>Recargar 🔄</button>
+
       { /*
       <ul>
         {tecnicos.map(t=>(
