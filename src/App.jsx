@@ -2,15 +2,7 @@
 import { useState, useEffect } from "react"; // importar useState
 import TarjetaTecnico from "./TarjetaTecnico";  //traemos el componente 
 import { useTecnicosStore } from './store';
-
-/**
-const tecnicos = [
-  { nombre: 'pedro', servicio: 'plomeria', precio: 150000, calificacion: 4.8, disponible: true },
-  { nombre: 'ana', servicio: 'electricidad', precio: 200000, calificacion: 4.9, disponible: false },
-  { nombre: 'luis', servicio: 'cerrajeria', precio: 80000, calificacion: 4.5, disponible: true },
-  { nombre: 'maria', servicio: 'plomeria', precio: 120000, calificacion: 4.7, disponible: true },
-];
-*/
+import FormularioTecnico from "./FormularioTecnico";
 
 
 function App() {
@@ -20,7 +12,7 @@ function App() {
   //const [cargando, setCargando] = useState(true);
   //const [error, setError] = useState(null);
   const { tecnicos, cargando, error, setTecnicos, setCargando, setError } = useTecnicosStore();
-
+ 
  // useEffect(()=>{
     async function cargarTecnicos() { 
       try{
@@ -44,7 +36,6 @@ function App() {
   
 
   const filtrados = tecnicos.filter(t=>t.nombre.toLowerCase().includes(busqueda.toLocaleLowerCase()))
-
   
 
   return (
@@ -58,28 +49,13 @@ function App() {
 
       <input type="text" placeholder="Buscar servicio..." value={busqueda} onChange={e=> setBusqueda(e.target.value)} />
 
-      <button onClick={cargarTecnicos}>Recargar 🔄</button>
-
-      { /*
-      <ul>
-        {tecnicos.map(t=>(
-          //<li key={t.nombre} style={{listStyle: 'none'}}>
-          //  {t.nombre} - {t.servicio} - ${t.precio}
-          //</li>
-          <TarjetaTecnico
-            key={t.nombre}
-            nombre={t.nombre}
-            servicio={t.servicio}
-            precio={t.precio}
-            calificacion={t.calificacion}
-          /> 
-
-        ))}
-      </ul>
-      */}
-
       <p>Resultados Filtrados: {filtrados.length}</p>
 
+      <button onClick={cargarTecnicos}>Recargar 🔄</button>
+
+      <FormularioTecnico alCrear={cargarTecnicos}/>
+
+      
       {filtrados.map(t=>(
         <TarjetaTecnico
           key={t.id}
