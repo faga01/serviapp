@@ -33,6 +33,17 @@ function App() {
   useEffect(()=>{
     cargarTecnicos();
   }, []);
+
+  
+  async function eliminarTecnico(id) {
+    try{
+        await fetch(`http://localhost:3000/tecnicos/${id}`, { 
+        method: 'DELETE'});
+      cargarTecnicos();
+    } catch(err){
+      setError('No se pudo eliminar el tecnico');
+    }
+  }
   
 
   const filtrados = tecnicos.filter(t=>t.nombre.toLowerCase().includes(busqueda.toLocaleLowerCase()))
@@ -56,13 +67,15 @@ function App() {
       <FormularioTecnico alCrear={cargarTecnicos}/>
 
       
-      {filtrados.map(t=>(
+      {filtrados.map(t=>( 
         <TarjetaTecnico
           key={t.id}
+          id={t.id}
           nombre={t.nombre}
           servicio={t.servicio}
           precio={t.precio}
           calificacion={t.calificacion}
+          alEliminar={eliminarTecnico}
         />
       ))}
 
