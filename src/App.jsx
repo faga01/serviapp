@@ -44,7 +44,22 @@ function App() {
       setError('No se pudo eliminar el tecnico');
     }
   }
-  
+
+
+  async function editarPrecio(id) {
+      const nuevoPrecio = prompt('Nuevo precio');
+      if(!nuevoPrecio) return;
+    try{  
+      await fetch(`http://localhost:3000/tecnicos/${id}`, {
+      method: 'PATCH',
+      headers: {'content-type': 'application/json'},
+      body: JSON.stringify({precio:Number(nuevoPrecio)}),
+    });
+      cargarTecnicos();
+    } catch(err){
+    setError('No se pudo editar');
+    }
+  }  
 
   const filtrados = tecnicos.filter(t=>t.nombre.toLowerCase().includes(busqueda.toLocaleLowerCase()))
   
@@ -76,6 +91,7 @@ function App() {
           precio={t.precio}
           calificacion={t.calificacion}
           alEliminar={eliminarTecnico}
+          alEditar={editarPrecio}
         />
       ))}
 
