@@ -8,7 +8,7 @@ function FormularioTecnico({alCrear}){
 
         async function crearTecnicos() { 
             try{
-                await fetch('http://localhost:3000/tecnicos', {
+                await fetch(`${import.meta.env.VITE_API_URL}/tecnicos`, {
                 method:'POST',
                 headers: {'Content-type': 'application/json'},
                 body: JSON.stringify({nombre:crearNombre, servicio:crearServicio, precio:Number(crearPrecio)}),

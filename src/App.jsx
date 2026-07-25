@@ -17,7 +17,8 @@ function App() {
     async function cargarTecnicos() { 
       try{
         //const response = await fetch('https://jsonplaceholder.typicode.com/users');
-        const response = await fetch('http://localhost:3000/tecnicos');
+        //const response = await fetch('http://localhost:3000/tecnicos');
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/tecnicos`)
         const data = await response.json();
         setTecnicos(data);
       } catch(err){
@@ -37,7 +38,7 @@ function App() {
   
   async function eliminarTecnico(id) {
     try{
-        await fetch(`http://localhost:3000/tecnicos/${id}`, { 
+        await fetch(`${import.meta.env.VITE_API_URL}/tecnicos/${id}`, { 
         method: 'DELETE'});
       cargarTecnicos();
     } catch(err){
@@ -50,7 +51,7 @@ function App() {
       const nuevoPrecio = prompt('Nuevo precio');
       if(!nuevoPrecio) return;
     try{  
-      await fetch(`http://localhost:3000/tecnicos/${id}`, {
+      await fetch(`${import.meta.env.VITE_API_URL}/tecnicos/${id}`, {
       method: 'PATCH',
       headers: {'content-type': 'application/json'},
       body: JSON.stringify({precio:Number(nuevoPrecio)}),
